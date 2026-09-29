@@ -1,0 +1,30 @@
+---
+import { existsSync } from 'node:fs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppShell from '../components/AppShell.astro';
+
+// drop a public copy of the CV at public/cv.pdf to enable the download
+const hasPdf = existsSync(new URL('../../public/cv.pdf', import.meta.url));
+---
+
+<BaseLayout pageTitle="CV">
+  <AppShell currentPage="cv">
+    <div class="la-stack">
+      <h1 class="la-m-0">CV</h1>
+      {hasPdf ? (
+        <>
+          <div class="la-button-row">
+            <a class="la-btn la-btn-primary" href="/cv.pdf" download>Download CV (PDF)</a>
+          </div>
+          <iframe class="portfolio-cv-frame" src="/cv.pdf" title="Curriculum vitae"></iframe>
+        </>
+      ) : (
+        <p class="la-muted">A downloadable PDF is coming soon.</p>
+      )}
+      <p class="la-m-0">
+        In the meantime, see <a class="la-text-link" href="/research/">Research &amp; Publications</a> and
+        <a class="la-text-link" href="/education-experience/">Education &amp; Experience</a>.
+      </p>
+    </div>
+  </AppShell>
+</BaseLayout>

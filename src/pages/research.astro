@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppShell from '../components/AppShell.astro';
+import PublicationList from '../components/PublicationList.astro';
+import { researchProjects, researchSummary } from '../data/research';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout pageTitle="Research & Publications">
+  <AppShell currentPage="research">
+    <div class="la-stack">
+      <!-- research overview -->
+      <h1 class="la-m-0">Research</h1>
+      <p class="la-content--prose la-m-0">{researchSummary}</p>
+
+      <!-- research projects -->
+      <h2 class="la-m-0 la-mt-4">Projects</h2>
+      <div class="la-card-grid portfolio-project-grid">
+        {researchProjects.map((project) => (
+          <article class="la-card portfolio-project-card">
+            <div class="portfolio-project-body">
+              <h3 class="la-m-0">{project.title}</h3>
+              <p class="la-muted la-small la-m-0">{project.venues}</p>
+              <p class="portfolio-project-description">{project.summary}</p>
+              {project.links.length > 0 && (
+                <div class="la-button-row portfolio-project-actions">
+                  {project.links.map(({ label, url }) => (
+                    <a class="la-btn la-btn-secondary la-btn-sm" href={url} aria-label={`${project.title} on ${label}`}>{label}</a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- publications -->
+      <div class="la-page-header la-mt-4">
+        <h2 class="la-m-0">Peer-reviewed publications</h2>
+        <div class="la-button-row">
+          <a class="la-btn la-btn-link" href={profile.scholar}>Google Scholar</a>
+          <a class="la-btn la-btn-link" href={profile.orcid}>ORCID</a>
+        </div>
+      </div>
+      <PublicationList />
+    </div>
+  </AppShell>
+</BaseLayout>

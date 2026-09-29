@@ -1,0 +1,67 @@
+---
+import { profile } from '../data/profile';
+import ObfuscatedEmail from './ObfuscatedEmail.astro';
+---
+
+<section id="home" class="portfolio-hero" aria-labelledby="home-title">
+  <div class="portfolio-hero-copy">
+    <h1 id="home-title" class="portfolio-hero-title">
+      <span>{profile.firstName}</span>
+      {profile.lastName}
+    </h1>
+
+    <p class="portfolio-hero-description">
+      {profile.tagline}
+    </p>
+
+    <p class="la-muted la-m-0">
+      {profile.intro} Advised by <a class="la-text-link" href={profile.advisor.url}>{profile.advisor.name}</a>.
+    </p>
+
+    <div class="portfolio-hero-actions">
+      <a class="la-btn la-btn-primary" href={profile.github}>
+        GitHub
+      </a>
+      <a class="la-btn la-btn-secondary" href={profile.scholar}>
+        Google Scholar
+      </a>
+      <a class="la-btn la-btn-secondary" href={profile.orcid}>
+        ORCID
+      </a>
+    </div>
+
+    <p class="la-muted la-small la-mt-2 la-mb-0">
+      Email: <ObfuscatedEmail />
+    </p>
+  </div>
+
+  <!-- placeholder hero art; replace with your own graphic -->
+  <div class="portfolio-hero-blueprint" aria-hidden="true">
+    <svg viewBox="0 0 440 360" fill="none" focusable="false">
+      <!-- background grid -->
+      <g class="portfolio-blueprint-grid">
+        <path d="M100 40V320M160 40V320M220 40V320M280 40V320M340 40V320" />
+        <path d="M60 80H380M60 140H380M60 200H380M60 260H380" />
+      </g>
+
+      <!-- orbit rings -->
+      <g class="portfolio-blueprint-guides">
+        <circle cx="220" cy="180" r="130" class="portfolio-blueprint-dashed" />
+        <circle cx="220" cy="180" r="90" />
+      </g>
+
+      <!-- orbit nodes -->
+      <g class="portfolio-blueprint-shape">
+        <circle cx="220" cy="180" r="50" />
+        <circle cx="310" cy="180" r="6" />
+        <circle cx="128" cy="88" r="5" />
+        <circle cx="128" cy="272" r="4" />
+      </g>
+
+      <!-- monogram -->
+      <g class="portfolio-blueprint-dimension">
+        <text x="220" y="188" text-anchor="middle" style="font-size: 26px;">JN</text>
+      </g>
+    </svg>
+  </div>
+</section>

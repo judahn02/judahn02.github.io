@@ -1,0 +1,85 @@
+---
+import { profile } from '../data/profile';
+import ObfuscatedEmail from './ObfuscatedEmail.astro';
+
+interface Props {
+  currentPage: 'home' | 'research' | 'education-experience' | 'cv' | 'about' | 'projects';
+}
+
+const { currentPage } = Astro.props;
+const pages = [
+  { id: 'home', href: '/', label: 'Home'},
+  { id: 'research', href: '/research/', label: 'Research & Publications'},
+  { id: 'education-experience', href: '/education-experience/', label: 'Education & Experience'},
+  { id: 'cv', href: '/cv/', label: 'CV'},
+  // hidden for now; restore by renaming src/pages/_projects.astro to projects.astro
+  { id: 'projects', href: '/projects/', label: 'Projects', hidden: true},
+  { id: 'about', href: '/about/', label: 'About me'},
+];
+const current = pages.find((page) => page.id === currentPage)!;
+---
+
+<!-- skip link -->
+<a class="la-skip-link" href="#main">Skip to content</a>
+<div class="la-app portfolio-shell">
+  <!-- sidebar -->
+  <aside class="la-sidebar">
+    <!-- brand lockup -->
+    <a class="la-brandlockup" href="/" aria-label={`${profile.name}, Home`}>
+      <img class="la-brandmark" src="/brand-mark.svg" width="96" height="96" alt="" />
+      <span class="la-brandtext">
+        <span class="la-brandname">{profile.name}</span>
+        <span class="la-brandnote">{profile.role}</span>
+      </span>
+    </a>
+    <!-- primary navigation -->
+    <nav class="la-nav-section" aria-label="Main navigation">
+      <div class="la-nav">
+        {pages.filter((page) => !page.hidden).map(({ id, href, label }) => (
+          <a class="la-nav-link la-nav-link--plain" href={href} aria-current={id === currentPage ? 'page' : undefined}>
+            <span class="la-nav-label">{label}</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+  </aside>
+  <div class="la-main">
+    <!-- top bar -->
+    <header class="la-topbar">
+      <!-- current page breadcrumb -->
+      <nav class="la-breadcrumbs" aria-label="Breadcrumb">
+        <a class="portfolio-home-link" href="/" aria-label="Home">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7" />
+          </svg>
+        </a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{current.label}</span>
+      </nav>
+    </header>
+    <!-- route content -->
+    <main id="main" class="portfolio-page-scroll" tabindex="-1">
+      <div class="la-content la-content--wide">
+        <slot />
+      </div>
+    </main>
+  </div>
+<!-- site footer -->
+<footer class="la-site-footer">
+  <div class="la-site-footer-inner">
+    <!-- external profile links -->
+    <div class="la-site-footer-links">
+      <span><ObfuscatedEmail /></span>
+      <a href={profile.github}>GitHub</a>
+      <a href={profile.scholar}>Google Scholar</a>
+      <a href={profile.orcid}>ORCID</a>
+      {profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}
+    </div>
+
+    <!-- copyright -->
+    <p class="portfolio-footer-copyright">
+      © {new Date().getFullYear()} {profile.name}
+    </p>
+  </div>
+</footer>
+</div>

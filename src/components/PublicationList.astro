@@ -1,0 +1,22 @@
+---
+import { publications } from '../data/research';
+
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
+const visible = limit ? publications.slice(0, limit) : publications;
+---
+
+<ol class="portfolio-publication-list">
+  {visible.map((pub) => (
+    <li class="portfolio-publication">
+      <p class="portfolio-publication-title la-m-0">
+        {pub.doi ? <a class="la-text-link" href={`https://doi.org/${pub.doi}`}>{pub.title}</a> : pub.title}
+      </p>
+      <p class="la-muted la-small la-m-0">{pub.authors}. {pub.venue}, {pub.year}.</p>
+      {pub.note && <span class="la-badge la-badge-brand">{pub.note}</span>}
+    </li>
+  ))}
+</ol>

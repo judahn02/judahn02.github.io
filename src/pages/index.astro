@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppShell from '../components/AppShell.astro';
+import Hero from '../components/Hero.astro';
+import PublicationList from '../components/PublicationList.astro';
+---
+
+<BaseLayout>
+  <AppShell currentPage="home">
+    <!-- homepage hero -->
+    <Hero />
+    <!-- recent publications -->
+    <div aria-labelledby="publications-title">
+      <div class="la-page-header">
+        <h2 id="publications-title" class="la-m-0">Recent publications</h2>
+        <a class="la-btn la-btn-link" href="/research/">All research</a>
+      </div>
+      <PublicationList limit={3} />
+    </div>
+  </AppShell>
+</BaseLayout>

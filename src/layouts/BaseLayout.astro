@@ -1,0 +1,54 @@
+---
+import '../../vendor/LA_UI/app.css';
+import '../styles/portfolio.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  pageTitle?: string;
+}
+
+const { pageTitle } = Astro.props;
+
+const title = pageTitle
+  ? `${pageTitle} | ${profile.name}`
+  : `${profile.name} | ${profile.role}`;
+
+const description = `${profile.name}, ${profile.tagline}`;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" data-theme="portfolio-dark">
+  <head>
+    <!-- document metadata -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#11171d" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- sitemap -->
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- social sharing metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <!-- route content -->
+    <slot />
+  </body>
+</html>

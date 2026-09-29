@@ -1,0 +1,46 @@
+---
+import { profile } from '../data/profile';
+import ObfuscatedEmail from './ObfuscatedEmail.astro';
+---
+
+<div class="la-stack">
+  <!-- about copy -->
+  <div class="la-content--prose">
+    {profile.about.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  <!-- profile links -->
+  <div class="la-stack">
+    <p class="la-ink">
+      Get in touch, or explore my work on GitHub.
+    </p>
+    <div class="la-button-row">
+      {profile.linkedin && (
+        <a class="la-btn la-btn-secondary" href={profile.linkedin}>
+          LinkedIn
+        </a>
+      )}
+      <a class="la-btn la-btn-secondary" href={profile.github}>
+        GitHub
+      </a>
+      <a class="la-btn la-btn-secondary" href={profile.scholar}>
+        Google Scholar
+      </a>
+      <a class="la-btn la-btn-secondary" href={profile.orcid}>
+        ORCID
+      </a>
+    </div>
+    <p class="la-muted la-m-0">Email: <ObfuscatedEmail /></p>
+  </div>
+  <!-- other sites -->
+  <div class="la-stack">
+    <h2 class="la-m-0">Elsewhere</h2>
+    <ul class="portfolio-link-list">
+      {profile.elsewhere.map(({ label, url, note }) => (
+        <li>
+          <a class="la-text-link" href={url}>{label}</a>
+          <span class="la-muted la-small"> — {note}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

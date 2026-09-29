@@ -1,0 +1,9 @@
+---
+import { profile } from '../data/profile';
+
+// rendered as "judah [dot] nava [at] tufts [dot] edu" so scrapers don't see a plain address
+const obfuscate = (part: string) => part.replaceAll('.', ' [dot] ');
+const text = `${obfuscate(profile.email.user)} [at] ${obfuscate(profile.email.domain)}`;
+---
+
+<span class="portfolio-email">{text}</span>

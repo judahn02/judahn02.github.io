@@ -1,0 +1,20 @@
+export const profile = {
+  name: 'Judah Nava Valdivia',
+  firstName: 'Judah',
+  lastName: 'Nava Valdivia',
+  role: 'PhD Student',
+  tagline: 'Coffee improves my tail latency.',
+  intro: 'PhD student in distributed systems, Department of Computer Science, Tufts University.',
+  advisor: { name: 'Ankit Bhardwaj', url: 'https://ankitbhrdwj.github.io/' },
+  email: { user: 'judah.nava', domain: 'tufts.edu' },
+  github: 'https://github.com/judahn02',
+  scholar: 'https://scholar.google.com/citations?user=30m70KUAAAAJ&hl=en',
+  orcid: 'https://orcid.org/0009-0005-4464-9260',
+  linkedin: '',
+  about: ['Coming soon.'],
+  elsewhere: [
+    { label: "Judah's Base", url: 'https://judahsbase.com/', note: 'My personal site' },
+    { label: 'Cynthia & Judah', url: 'https://cynthiajudah.com/', note: 'Our marriage page' },
+    { label: 'Cynthia Valdivia', url: 'https://cynthiavaldivia.me/', note: "My wife's artist page" },
+  ],
+} as const;
