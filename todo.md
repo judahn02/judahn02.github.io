@@ -13,5 +13,5 @@
 - [ ] Optional: social share image (`og:image` was removed from `src/layouts/BaseLayout.astro`)
 
 ## Deploy
-- [ ] GitHub repo Settings → Pages → Source: **GitHub Actions**
-- [ ] Delete the old `docs/` folder once the new site is live
+- [x] GitHub repo Settings → Pages → Source: **GitHub Actions**
+- [x] Delete the old `docs/` folder once the new site is live
