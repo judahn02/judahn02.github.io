@@ -5,6 +5,7 @@ export const profile = {
   role: 'PhD Student',
   tagline: 'Coffee improves my tail latency.',
   intro: 'PhD student in distributed systems, Department of Computer Science, Tufts University.',
+  lab: { name: 'Datacenter Systems Lab', url: 'https://dsl.cs.tufts.edu/' },
   advisor: { name: 'Ankit Bhardwaj', url: 'https://ankitbhrdwj.github.io/' },
   email: { user: 'judah.nava', domain: 'tufts.edu' },
   github: 'https://github.com/judahn02',
